@@ -1,0 +1,60 @@
+## Firebase Cloud Messaging
+Today, the notification is mainly done through FCM.
+Which can have its payload configured as:
+1. Notification Message
+2. Data Message
+3. Notification with Data Message
+
+
+## Notification Message
+
+This is the simplest:
+```JSON
+{
+  "message":{
+    "token":"WIHWIFHE:F2HF389H9F3SSHD839H2...",
+    "notification":{
+      "title":"Title of the message",
+      "body":"Message body"
+    }
+  }
+}
+```
+
+For this, there is no app control until the user click on it.
+The OS will receive the notification payload, display it.
+The app will only get informed of this notification when the user click on the notification, which for this plugin ([cordova-plugin-firebase-extended-notification](https://github.com/andrehtissot/cordova-plugin-firebase-extended-notification)) is way too late.
+
+
+## Data Message
+
+This is the one this plugin benefits from.
+As the examples given on the readme, like:
+
+```JSON
+{
+  "to" : "bk3RNwTe3H0:CI2k_HHwgIpoDKCIZvvDMExUdFQ3P1...",
+  "data" : {
+    "dataValuesToGetWhenClickedOn" : 111,
+    "notificationOptions" : {
+      "id" : 4,
+      "title" : "Title test",
+      "text" : "Test message",
+      "smallIcon" : "drawable/icon",
+      "largeIcon" : "https://avatars2.githubusercontent.com/u/1174345?v=3&s=96",
+      "autoCancel" : true,
+      "vibrate": [200,300,200,300],
+      "color": "0000ff",
+      "headsUp": true,
+      "sound": true
+    }
+  }
+}
+```
+
+In this case, the OS will receive the notification payload, and inform the app of this notification right away. The app, then, with the payload, will display the notification as intended by the plugin.
+Once the user clicks on the notification, the app will be informed again of this notification, but this time with the 
+values sent as `dataValuesToGetWhenClickedOn`.
+
+## Notification with Data Message
+
