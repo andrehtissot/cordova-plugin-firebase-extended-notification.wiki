@@ -80,3 +80,14 @@ Example:
 ```
 
 
+## The unfortunate part: IOS support
+
+On IOS, if the app is not open, the "Data Message" notifications are ignored and the app is not informed of it at all.
+
+For this reason, this plugin does not support IOS.
+
+If your project requires both IOS and Android builds (main reason for Cordova) and you want to use this plugin, it is necessary that you send two different payload types:
+1. For Android: The rich "Data Message" with the plugin display parameters;
+2. For IOS: The simple "Notification Message" with only the basic `title` and `body` parameters.
+
+You can, make use of the 
