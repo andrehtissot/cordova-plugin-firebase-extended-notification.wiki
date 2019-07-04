@@ -58,3 +58,25 @@ values sent as `dataValuesToGetWhenClickedOn`.
 
 ## Notification with Data Message
 
+For this type of payload, it is quite tricky, as it may behave as either of the other two.
+Behaving as "Notification Message" if the app is on the background, and as "Data Message" if the is on the foreground.
+
+As this makes the whole experience inconsistent for this plugin, it is not recommended.
+
+Example:
+```JSON
+{
+  "message":{
+    "token":"WIHWIFHE:F2HF389H9F3SSHD839H2...",
+    "notification":{
+      "title":"Title of the message",
+      "body":"Message body"
+    },
+    "data" : {
+      "some key" : "Some value",
+    }
+  }
+}
+```
+
+
