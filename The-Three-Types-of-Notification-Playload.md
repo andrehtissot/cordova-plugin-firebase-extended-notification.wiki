@@ -82,7 +82,7 @@ Example:
 
 ## The unfortunate part: IOS support
 
-On IOS, if the app is not open, the "Data Message" notifications are ignored and the app is not informed of it at all.
+On IOS, if the app is on foregrounded (opened) or in the background (minimised), the "Data Message" notifications are ignored and the app is not informed of it at all.
 
 For this reason, this plugin does not support IOS.
 
