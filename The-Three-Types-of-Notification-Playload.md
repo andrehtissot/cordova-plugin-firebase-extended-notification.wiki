@@ -1,5 +1,6 @@
 ## Firebase Cloud Messaging
 Today, the notification is mainly done through FCM.
+
 Which can have its payload configured as:
 1. Notification Message
 2. Data Message
@@ -22,13 +23,16 @@ This is the simplest:
 ```
 
 For this, there is no app control until the user click on it.
+
 The OS will receive the notification payload, display it.
+
 The app will only get informed of this notification when the user click on the notification, which for this plugin ([cordova-plugin-firebase-extended-notification](https://github.com/andrehtissot/cordova-plugin-firebase-extended-notification)) is way too late.
 
 
 ## Data Message
 
 This is the one this plugin benefits from.
+
 As the examples given on the readme, like:
 
 ```JSON
@@ -52,13 +56,16 @@ As the examples given on the readme, like:
 }
 ```
 
-In this case, the OS will receive the notification payload, and inform the app of this notification right away. The app, then, with the payload, will display the notification as intended by the plugin.
+In this case, the OS will receive the notification payload, and inform the app of this notification right away.
+The app, then, with the payload, will display the notification as intended by the plugin.
+
 Once the user clicks on the notification, the app will be informed again of this notification, but this time with the 
 values sent as `dataValuesToGetWhenClickedOn`.
 
 ## Notification with Data Message
 
 For this type of payload, it is quite tricky, as it may behave as either of the other two.
+
 Behaving as "Notification Message" if the app is on the background, and as "Data Message" if the is on the foreground.
 
 As this makes the whole experience inconsistent for this plugin, it is not recommended.
