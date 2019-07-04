@@ -91,3 +91,7 @@ If your project requires both IOS and Android builds (main reason for Cordova) a
 2. For IOS: The simple "Notification Message" with only the basic `title` and `body` parameters.
 
 You can make use of [Topics](https://github.com/andrehtissot/cordova-plugin-firebase-extended-notification/wiki/How-To-Send-A-Notification-To-All-Users-(Topics)) to help with the trouble, but you will still need to send different payloads depending on the device OS.
+
+## Source
+https://firebase.google.com/docs/cloud-messaging/concept-options
+https://stackoverflow.com/questions/38166203/ios-data-notifications-with-fcm
